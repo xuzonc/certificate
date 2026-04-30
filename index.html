@@ -10,10 +10,11 @@
     body {
       background: #cfe0ea;
       font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-      font-size: 14px;
       min-height: 100vh;
-      padding: 20px 18% 40px;
-      overflow-x: hidden;
+    }
+
+    .wrapper {
+      padding: 24px 14% 48px;
     }
 
     .cert-table {
@@ -33,7 +34,7 @@
 
     .cert-table td {
       padding: 11px 10px;
-      font-size: 14px;
+      font-size: 13px;
       color: #111;
       vertical-align: middle;
       border-right: 1px solid #b0b0b0;
@@ -46,11 +47,9 @@
     }
 
     .cert-table .label {
-      width: 40%;
+      width: 42%;
       text-align: right;
       color: #111;
-      white-space: normal;
-      word-break: keep-all;
     }
 
     .cert-table .value {
@@ -62,13 +61,13 @@
     }
 
     .photo-row td {
-      padding: 20px 12px;
+      padding: 18px 10px;
       vertical-align: middle;
     }
 
     .photo-cell img {
-      width: 120px;
-      height: 155px;
+      width: 90px;
+      height: 115px;
       object-fit: cover;
       object-position: top;
       display: block;
@@ -76,62 +75,61 @@
   </style>
 </head>
 <body>
+  <div class="wrapper">
+    <table class="cert-table">
 
-  <table class="cert-table">
+      <tr class="photo-row">
+        <td class="label">照片：</td>
+        <td class="photo-cell">
+          <img src="photo.jpeg" alt="证件照">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">姓名：</td>
+        <td class="value">董文玲</td>
+      </tr>
+      <tr>
+        <td class="label">性别：</td>
+        <td class="value">女</td>
+      </tr>
+      <tr>
+        <td class="label">出生日期：</td>
+        <td class="value">1976 年 08 月 03 日</td>
+      </tr>
+      <tr>
+        <td class="label">证书编号：</td>
+        <td class="value">2336003020508123</td>
+      </tr>
+      <tr>
+        <td class="label">身份证号：</td>
+        <td class="value">410781197608032022</td>
+      </tr>
+      <tr>
+        <td class="label">执业资格：</td>
+        <td class="value">消防设施操作员</td>
+      </tr>
+      <tr>
+        <td class="label">职业方向：</td>
+        <td class="value">消防设施监控操作</td>
+      </tr>
+      <tr>
+        <td class="label">理论知识考试成绩：</td>
+        <td class="value">63.5</td>
+      </tr>
+      <tr>
+        <td class="label">操作技能考核成绩：</td>
+        <td class="value">61.2</td>
+      </tr>
+      <tr>
+        <td class="label">颁证日期：</td>
+        <td class="value">2023-05-18</td>
+      </tr>
+      <tr>
+        <td class="label">证书流水码所属号段：</td>
+        <td class="value bold">58105071</td>
+      </tr>
 
-    <tr class="photo-row">
-      <td class="label">照片：</td>
-      <td class="photo-cell">
-        <img src="photo.jpeg" alt="证件照">
-      </td>
-    </tr>
-
-    <tr>
-      <td class="label">姓名：</td>
-      <td class="value">董文玲</td>
-    </tr>
-    <tr>
-      <td class="label">性别：</td>
-      <td class="value">女</td>
-    </tr>
-    <tr>
-      <td class="label">出生日期：</td>
-      <td class="value">1976 年 08 月 03 日</td>
-    </tr>
-    <tr>
-      <td class="label">证书编号：</td>
-      <td class="value">2336003020508123</td>
-    </tr>
-    <tr>
-      <td class="label">身份证号：</td>
-      <td class="value">410781197608032022</td>
-    </tr>
-    <tr>
-      <td class="label">执业资格：</td>
-      <td class="value">消防设施操作员</td>
-    </tr>
-    <tr>
-      <td class="label">职业方向：</td>
-      <td class="value">消防设施监控操作</td>
-    </tr>
-    <tr>
-      <td class="label">理论知识考试成绩：</td>
-      <td class="value">63.5</td>
-    </tr>
-    <tr>
-      <td class="label">操作技能考核成绩：</td>
-      <td class="value">61.2</td>
-    </tr>
-    <tr>
-      <td class="label">颁证日期：</td>
-      <td class="value">2023-05-18</td>
-    </tr>
-    <tr>
-      <td class="label">证书流水码所属号段：</td>
-      <td class="value bold">58105071</td>
-    </tr>
-
-  </table>
-
+    </table>
+  </div>
 </body>
 </html>
