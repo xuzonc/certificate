@@ -8,186 +8,131 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #dce9f0;
+      background: #cfe0ea;
       font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 15px;
       min-height: 100vh;
-      padding: 0;
-    }
-
-    /* 顶部导航栏 */
-    .navbar {
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-    .navbar .close {
-      font-size: 1.2rem;
-      color: #333;
-      cursor: pointer;
-      width: 28px;
-    }
-    .navbar .title-wrap {
-      text-align: center;
-    }
-    .navbar .title-wrap h2 {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #111;
-    }
-    .navbar .title-wrap p {
-      font-size: .72rem;
-      color: #888;
-      margin-top: 2px;
-    }
-    .navbar .more {
-      font-size: 1.2rem;
-      color: #333;
-      width: 28px;
-      text-align: right;
-    }
-
-    /* 主体内容 */
-    .container {
-      padding: 16px 20px 40px;
+      padding: 20px 16px 48px;
     }
 
     .cert-table {
       width: 100%;
-      max-width: 500px;
-      margin: 0 auto;
       border-collapse: collapse;
       background: #fff;
-      border: 1px solid #ccc;
+      border: 1px solid #b0b0b0;
     }
+
     .cert-table tr {
-      border-bottom: 1px solid #ccc;
+      border-bottom: 1px solid #b0b0b0;
     }
+
     .cert-table tr:last-child {
       border-bottom: none;
     }
+
     .cert-table td {
-      padding: 11px 14px;
-      font-size: .88rem;
-      color: #222;
+      padding: 13px 12px;
+      font-size: 15px;
+      color: #111;
       vertical-align: middle;
-      border-right: 1px solid #ccc;
+      border-right: 1px solid #b0b0b0;
+      line-height: 1.5;
     }
+
     .cert-table td:last-child {
       border-right: none;
     }
+
     .cert-table .label {
-      color: #555;
-      white-space: nowrap;
-      width: 38%;
+      width: 40%;
       text-align: right;
-    }
-    .cert-table .value {
       color: #111;
-      font-weight: 400;
-    }
-    .cert-table .value.bold {
-      font-weight: 700;
-      font-size: .95rem;
+      white-space: nowrap;
     }
 
-    /* 照片行 */
+    .cert-table .value {
+      color: #111;
+    }
+
+    .cert-table .value.bold {
+      font-weight: 700;
+    }
+
     .photo-row td {
-      padding: 16px 14px;
-      vertical-align: top;
+      padding: 20px 12px;
+      vertical-align: middle;
     }
-    .photo-label {
-      color: #555;
-      font-size: .88rem;
-      text-align: right;
-      padding-top: 4px;
-    }
-    .photo-cell {
-      display: flex;
-      justify-content: flex-start;
-      padding-left: 10px;
-    }
+
     .photo-cell img {
-      width: 110px;
-      height: 140px;
+      width: 120px;
+      height: 155px;
       object-fit: cover;
       object-position: top;
-      border: 1px solid #ddd;
       display: block;
     }
   </style>
 </head>
 <body>
 
+  <table class="cert-table">
 
-<div class="container">
-    <table class="cert-table">
+    <tr class="photo-row">
+      <td class="label">照片：</td>
+      <td>
+        <img src="photo.jpeg" alt="证件照">
+      </td>
+    </tr>
 
-      <tr class="photo-row">
-        <td class="label photo-label">照片：</td>
-        <td>
-          <div class="photo-cell">
-            <img src="photo.jpeg" alt="证件照">
-          </div>
-        </td>
-      </tr>
+    <tr>
+      <td class="label">姓名：</td>
+      <td class="value">董文玲</td>
+    </tr>
+    <tr>
+      <td class="label">性别：</td>
+      <td class="value">女</td>
+    </tr>
+    <tr>
+      <td class="label">出生日期：</td>
+      <td class="value">1976 年 08 月 03 日</td>
+    </tr>
+    <tr>
+      <td class="label">证书编号：</td>
+      <td class="value">2336003020508123</td>
+    </tr>
+    <tr>
+      <td class="label">身份证号：</td>
+      <td class="value">410781197608032022</td>
+    </tr>
+    <tr>
+      <td class="label">职业（工种）及等级：</td>
+      <td class="value">消防设施操作员四级</td>
+    </tr>
+    <tr>
+      <td class="label">理论知识考试成绩：</td>
+      <td class="value">63.5</td>
+    </tr>
+    <tr>
+      <td class="label">操作技能考核成绩：</td>
+      <td class="value">61.2</td>
+    </tr>
+    <tr>
+      <td class="label">评定成绩：</td>
+      <td class="value">合格</td>
+    </tr>
+    <tr>
+      <td class="label">颁证日期：</td>
+      <td class="value">2023-05-18</td>
+    </tr>
+    <tr>
+      <td class="label">发证单位：</td>
+      <td class="value">消防职业技能鉴定指导中心</td>
+    </tr>
+    <tr>
+      <td class="label">证书流水码所属号段：</td>
+      <td class="value bold">58105071</td>
+    </tr>
 
-      <tr>
-        <td class="label">姓名：</td>
-        <td class="value">董文玲</td>
-      </tr>
-      <tr>
-        <td class="label">性别：</td>
-        <td class="value">女</td>
-      </tr>
-      <tr>
-        <td class="label">出生日期：</td>
-        <td class="value">1976 年 08 月 03 日</td>
-      </tr>
-      <tr>
-        <td class="label">证书编号：</td>
-        <td class="value">2336003020508123</td>
-      </tr>
-      <tr>
-        <td class="label">身份证号：</td>
-        <td class="value">410781197608032022</td>
-      </tr>
-      <tr>
-        <td class="label">职业（工种）及等级：</td>
-        <td class="value">消防设施操作员四级</td>
-      </tr>
-      <tr>
-        <td class="label">理论知识考试成绩：</td>
-        <td class="value">63.5</td>
-      </tr>
-      <tr>
-        <td class="label">操作技能考核成绩：</td>
-        <td class="value">61.2</td>
-      </tr>
-      <tr>
-        <td class="label">评定成绩：</td>
-        <td class="value">合格</td>
-      </tr>
-      <tr>
-        <td class="label">颁证日期：</td>
-        <td class="value">2023-05-18</td>
-      </tr>
-      <tr>
-        <td class="label">发证单位：</td>
-        <td class="value">消防职业技能鉴定指导中心</td>
-      </tr>
-      <tr>
-        <td class="label">证书流水码所属号段：</td>
-        <td class="value bold">58105071</td>
-      </tr>
-
-    </table>
-  </div>
+  </table>
 
 </body>
 </html>
