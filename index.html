@@ -3,160 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>扫码来认识我</title>
+  <title>证书信息</title>
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
+      background: #dce9f0;
+      font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
       min-height: 100vh;
+      padding: 0;
+    }
+
+    /* 顶部导航栏 */
+    .navbar {
+      background: #fff;
       display: flex;
       align-items: center;
-      justify-content: center;
-      background: #0f0c29;
-      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-      font-family: -apple-system, 'PingFang SC', sans-serif;
-      overflow: hidden;
+      justify-content: space-between;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
-
-    /* 背景粒子 */
-    .bg {
-      position: fixed; inset: 0; z-index: 0;
-      background: radial-gradient(ellipse at 20% 50%, rgba(120,80,255,0.15) 0%, transparent 60%),
-                  radial-gradient(ellipse at 80% 20%, rgba(80,200,255,0.1) 0%, transparent 60%);
-    }
-
-    .card {
-      position: relative; z-index: 1;
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 28px;
-      padding: 48px 36px;
-      width: 90%;
-      max-width: 400px;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
-      animation: fadeUp .6s ease both;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .avatar-wrap {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 24px;
-    }
-    .avatar {
-      width: 96px; height: 96px;
-      border-radius: 50%;
-      border: 3px solid rgba(255,255,255,0.4);
-      object-fit: cover;
-    }
-    .badge {
-      position: absolute;
-      bottom: 2px; right: 2px;
-      width: 22px; height: 22px;
-      background: #4ade80;
-      border-radius: 50%;
-      border: 3px solid #1a1a2e;
-    }
-
-    h1 {
-      color: #fff;
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: .5px;
-      margin-bottom: 6px;
-    }
-    .tagline {
-      color: rgba(255,255,255,0.55);
-      font-size: .9rem;
-      margin-bottom: 28px;
-      line-height: 1.6;
-    }
-
-    .divider {
-      height: 1px;
-      background: rgba(255,255,255,0.1);
-      margin: 0 0 28px;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .link-btn {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #fff;
-      text-decoration: none;
-      font-size: .95rem;
-      font-weight: 500;
-      transition: all .2s;
-      cursor: pointer;
-    }
-    .link-btn:hover {
-      background: rgba(255,255,255,0.15);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-    .link-btn .icon {
+    .navbar .close {
       font-size: 1.2rem;
+      color: #333;
+      cursor: pointer;
       width: 28px;
+    }
+    .navbar .title-wrap {
       text-align: center;
     }
-    .link-btn .label { flex: 1; text-align: left; }
-    .link-btn .arrow { opacity: .4; font-size: .8rem; }
+    .navbar .title-wrap h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111;
+    }
+    .navbar .title-wrap p {
+      font-size: .72rem;
+      color: #888;
+      margin-top: 2px;
+    }
+    .navbar .more {
+      font-size: 1.2rem;
+      color: #333;
+      width: 28px;
+      text-align: right;
+    }
 
-    .footer {
-      margin-top: 28px;
-      color: rgba(255,255,255,0.25);
-      font-size: .75rem;
+    /* 主体内容 */
+    .container {
+      padding: 16px 12px 40px;
+    }
+
+    /* 证书表格 */
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid #ccc;
+    }
+    .cert-table tr {
+      border-bottom: 1px solid #ccc;
+    }
+    .cert-table tr:last-child {
+      border-bottom: none;
+    }
+    .cert-table td {
+      padding: 11px 14px;
+      font-size: .88rem;
+      color: #222;
+      vertical-align: middle;
+      border-right: 1px solid #ccc;
+    }
+    .cert-table td:last-child {
+      border-right: none;
+    }
+    .cert-table .label {
+      color: #555;
+      white-space: nowrap;
+      width: 38%;
+      text-align: right;
+    }
+    .cert-table .value {
+      color: #111;
+      font-weight: 400;
+    }
+    .cert-table .value.bold {
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    /* 照片行 */
+    .photo-row td {
+      padding: 16px 14px;
+      vertical-align: top;
+    }
+    .photo-label {
+      color: #555;
+      font-size: .88rem;
+      text-align: right;
+      padding-top: 4px;
+    }
+    .photo-cell {
+      display: flex;
+      justify-content: flex-start;
+      padding-left: 10px;
+    }
+    .photo-cell img {
+      width: 110px;
+      height: 140px;
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid #ddd;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
-  <div class="card">
-    <div class="avatar-wrap">
-      <img class="avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=yt-gd&backgroundColor=b6e3f4" alt="头像">
-      <div class="badge"></div>
+
+  <div class="navbar">
+    <span class="close">✕</span>
+    <div class="title-wrap">
+      <h2>证书信息</h2>
+      <p>xf.kaoxue.com</p>
     </div>
-
-    <h1>你好，我是 yt-gd 👋</h1>
-    <p class="tagline">代码爱好者 · 持续学习中<br>欢迎扫码来认识我</p>
-
-    <div class="divider"></div>
-
-    <div class="links">
-      <a class="link-btn" href="https://github.com/yt-gd" target="_blank">
-        <span class="icon">💻</span>
-        <span class="label">GitHub 主页</span>
-        <span class="arrow">›</span>
-      </a>
-      <a class="link-btn" href="mailto:your@email.com">
-        <span class="icon">📮</span>
-        <span class="label">发邮件给我</span>
-        <span class="arrow">›</span>
-      </a>
-      <a class="link-btn" href="#" onclick="navigator.clipboard?.writeText('your-wechat');alert('微信号已复制！')">
-        <span class="icon">💬</span>
-        <span class="label">微信：your-wechat</span>
-        <span class="arrow">›</span>
-      </a>
-    </div>
-
-    <p class="footer">🔒 此页面由 GitHub Pages 托管</p>
+    <span class="more">···</span>
   </div>
+
+  <div class="container">
+    <table class="cert-table">
+
+      <tr class="photo-row">
+        <td class="label photo-label">照片：</td>
+        <td>
+          <div class="photo-cell">
+            <img src="photo.jpeg" alt="证件照">
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="label">姓名：</td>
+        <td class="value">董文玲</td>
+      </tr>
+      <tr>
+        <td class="label">性别：</td>
+        <td class="value">女</td>
+      </tr>
+      <tr>
+        <td class="label">出生日期：</td>
+        <td class="value">1976 年 08 月 03 日</td>
+      </tr>
+      <tr>
+        <td class="label">证书编号：</td>
+        <td class="value">2436003020508123</td>
+      </tr>
+      <tr>
+        <td class="label">身份证号：</td>
+        <td class="value">410781197608032022</td>
+      </tr>
+      <tr>
+        <td class="label">职业（工种）及等级：</td>
+        <td class="value">消防设施操作员四级</td>
+      </tr>
+      <tr>
+        <td class="label">理论知识考试成绩：</td>
+        <td class="value">63.5</td>
+      </tr>
+      <tr>
+        <td class="label">操作技能考核成绩：</td>
+        <td class="value">61.2</td>
+      </tr>
+      <tr>
+        <td class="label">评定成绩：</td>
+        <td class="value">合格</td>
+      </tr>
+      <tr>
+        <td class="label">颁证日期：</td>
+        <td class="value">2024-05-18</td>
+      </tr>
+      <tr>
+        <td class="label">发证单位：</td>
+        <td class="value">消防职业技能鉴定指导中心</td>
+      </tr>
+      <tr>
+        <td class="label">证书流水码所属号段：</td>
+        <td class="value bold">58105071</td>
+      </tr>
+
+    </table>
+  </div>
+
 </body>
 </html>
